@@ -208,6 +208,26 @@ h1 em{font-style:normal;color:var(--accent)}
 #slist .ph::before{content:'';}
 .summary .btn{margin-top:18px;width:100%}
 @media (max-width:860px){.quote{grid-template-columns:1fr}}
+/* precios */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;transition:transform 220ms var(--ease-out),border-color 220ms ease,box-shadow 220ms ease}
+@media (hover:hover) and (pointer:fine){.pcard:hover{transform:translateY(-3px);border-color:#374038;box-shadow:0 0 0 1px rgba(138,214,95,.15),0 16px 40px -20px rgba(0,0,0,.6)}}
+.pcard.featured{background:linear-gradient(180deg,rgba(138,214,95,.09),transparent 52%),var(--surface);border-color:rgba(138,214,95,.45)}
+@media (hover:hover) and (pointer:fine){.pcard.featured:hover{border-color:var(--accent)}}
+.pbadge{display:inline-flex;align-self:flex-start;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);margin-bottom:16px}
+.pcard.featured .pbadge{background:rgba(138,214,95,.15);border-color:rgba(138,214,95,.4);color:var(--accent)}
+.pcard h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.pdesc{color:var(--muted);font-size:14px;margin:0 0 22px;min-height:44px}
+.pprice{display:flex;align-items:baseline;gap:8px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.pprice b{font:800 clamp(32px,3.2vw,42px)/1 var(--sans);letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.pcard.featured .pprice b{color:var(--accent)}
+.pprice span{font:500 13px var(--mono);color:var(--muted)}
+.plist{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:11px;flex:1}
+.plist li{display:flex;gap:10px;font-size:14px;color:var(--muted);line-height:1.45}
+.plist li::before{content:'✓';color:var(--accent);font-weight:700;flex:none}
+.pcard.featured .plist li{color:var(--text)}
+.pcard .btn{width:100%}
+@media (max-width:960px){.pricing{grid-template-columns:1fr}}
 /* footer */
 footer{border-top:1px solid var(--line);padding:48px 0 40px}
 .fgrid{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:28px}
@@ -228,7 +248,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px}
 <header><div class="wrap">
   <a class="brand" href="#" aria-label="tork, inicio"><span id="logo-s"></span>TORK</a>
   <nav id="nav"><span class="pill" id="pill"></span>
-    <a href="#capacidades">Capacidades</a><a href="#transformacion">Transformación</a><a href="#proceso">Proceso</a><a href="#cotizador">Cotizador</a></nav>
+    <a href="#capacidades">Capacidades</a><a href="#transformacion">Transformación</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#cotizador">Cotizador</a></nav>
   <div style="display:flex;gap:8px;align-items:center;">
     <a class="btn sm" href="#cotizador" style="font-family:var(--mono);">Cotizar</a>
     <a class="btn p sm" href="https://wa.me/584126446562?text=Hola%20tork,%20quiero%20cotizar%20un%20sistema%20a%20medida" target="_blank" rel="noopener">Hablar con un ingeniero</a>
@@ -358,6 +378,53 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px}
   </div>
 </div></section>
 
+<section id="precios"><div class="wrap">
+  <p class="tag rv"><i></i>Planes y precios</p>
+  <h2 class="rv">Elige cómo operar tu ecosistema.</h2>
+  <p class="lede rv">Instalación local sin mensualidades o operación en la nube según la cantidad de subsistemas que necesite tu negocio.</p>
+  <div class="pricing">
+    <div class="pcard rv">
+      <span class="pbadge">Pago único · Instalación</span>
+      <h3>Plan Local</h3>
+      <p class="pdesc">Instalamos el ecosistema directamente en tu computadora, listo para trabajar sin mensualidades.</p>
+      <div class="pprice"><b>$289.99</b><span>/ pago único</span></div>
+      <ul class="plist">
+        <li>Instalación directa en el equipo del cliente</li>
+        <li>Operación local sin pagos mensuales</li>
+        <li>Solución cerrada lista desde el primer día</li>
+        <li>Soporte o mejoras puntuales se cotizan aparte</li>
+      </ul>
+      <a class="btn" href="https://wa.me/584126446562?text=Hola%20tork,%20me%20interesa%20el%20Plan%20Local%20($289.99%20pago%20%C3%BAnico)" target="_blank" rel="noopener">Elegir Plan Local</a>
+    </div>
+    <div class="pcard rv">
+      <span class="pbadge">En la nube · Hasta 5 sistemas</span>
+      <h3>Plan Esencial</h3>
+      <p class="pdesc">Ideal para negocios que quieren operar en la nube con una estructura ágil y funcional.</p>
+      <div class="pprice"><b>$45</b><span>/ mes</span></div>
+      <ul class="plist">
+        <li>Hasta 5 subsistemas de tu preferencia</li>
+        <li>Ej. Bot de WhatsApp + Inventario + Catálogo</li>
+        <li>Perfecto para arrancar con los módulos principales</li>
+        <li>Operación en la nube sin complicaciones</li>
+      </ul>
+      <a class="btn" href="https://wa.me/584126446562?text=Hola%20tork,%20me%20interesa%20el%20Plan%20Esencial%20($45/mes,%20hasta%205%20subsistemas)" target="_blank" rel="noopener">Elegir Plan Esencial</a>
+    </div>
+    <div class="pcard featured rv">
+      <span class="pbadge">Recomendado · Ilimitado</span>
+      <h3>Plan Premium</h3>
+      <p class="pdesc">Pensado para negocios en crecimiento que necesitan un ecosistema completo sin límites.</p>
+      <div class="pprice"><b>$80</b><span>/ mes</span></div>
+      <ul class="plist">
+        <li>Subsistemas ilimitados de tu preferencia</li>
+        <li>Integramos todos los módulos que necesites</li>
+        <li>Ecosistema completo conectado en la nube</li>
+        <li>Listo para escalar junto con tu operación</li>
+      </ul>
+      <a class="btn p" href="https://wa.me/584126446562?text=Hola%20tork,%20me%20interesa%20el%20Plan%20Premium%20($80/mes,%20sistemas%20ilimitados)" target="_blank" rel="noopener">Elegir Plan Premium</a>
+    </div>
+  </div>
+</div></section>
+
 <section id="cotizador"><div class="wrap">
   <p class="tag rv"><i></i>Cotizador</p>
   <h2 class="rv">Arma tu sistema en 20 segundos.</h2>
@@ -378,6 +445,11 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px}
         <button class="chip" data-v="1 sucursal">1 Sucursal</button>
         <button class="chip" data-v="Multi-sucursal">Multi-sucursal</button>
         <button class="chip" data-v="Conexión WhatsApp/APIs">Conexión WhatsApp / APIs</button>
+      </div></div>
+      <div class="qg"><b>Plan</b><div class="chips" id="qplan">
+        <button class="chip" data-v="Plan Local ($289.99 pago único)">Plan Local ($289.99)</button>
+        <button class="chip" data-v="Plan Esencial ($45/mes · hasta 5 subsistemas)">Plan Esencial ($45/mes)</button>
+        <button class="chip" data-v="Plan Premium ($80/mes · ilimitado)">Plan Premium ($80/mes)</button>
       </div></div>
     </div>
     <div class="summary">
@@ -564,22 +636,23 @@ document.getElementById('scanBtn').addEventListener('click',()=>{
 });
 
 /* ---- Cotizador ---- */
-const sel={tipo:new Set(),alcance:new Set()};
+const sel={tipo:new Set(),alcance:new Set(),plan:new Set()};
 const otroTxt=document.getElementById('qOtroTxt'),chipOtro=document.getElementById('chipOtro');
-function bindChips(id,key){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
-  if(sel[key].has(v)){sel[key].delete(v);b.classList.remove('on')}else{sel[key].add(v);b.classList.add('on')}
+function bindChips(id,key,single=false){const root=document.getElementById(id);root.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
+  if(sel[key].has(v)){sel[key].delete(v);b.classList.remove('on')}else{if(single){sel[key].clear();root.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));}sel[key].add(v);b.classList.add('on')}
   if(b===chipOtro){otroTxt.style.display=sel.tipo.has(v)?'block':'none';if(sel.tipo.has(v))otroTxt.focus();}
   updateQuote();});}
-bindChips('qtipo','tipo');bindChips('qalcance','alcance');
+bindChips('qtipo','tipo');bindChips('qalcance','alcance');bindChips('qplan','plan',true);
 otroTxt.addEventListener('input',updateQuote);
 const slist=document.getElementById('slist'),qbtn=document.getElementById('qbtn');
 function updateQuote(){
-  const all=[...sel.tipo,...sel.alcance];
+  const all=[...sel.tipo,...sel.alcance,...sel.plan];
   const free=otroTxt.style.display!=='none'?otroTxt.value.trim():'';
   if(!all.length){slist.innerHTML='<li class="ph">Selecciona al menos una opción arriba</li>';qbtn.setAttribute('disabled','');qbtn.removeAttribute('href');return;}
   slist.innerHTML=all.map((v,i)=>`<li style="animation-delay:${i*70}ms">${v}</li>`).join('')+(free?`<li style="animation-delay:${all.length*70}ms">"${free}"</li>`:'');
   qbtn.removeAttribute('disabled');
   let msg=`Hola tork, quiero cotizar un sistema con esta configuración:\n- Solución: ${[...sel.tipo].join(', ')||'—'}\n- Alcance: ${[...sel.alcance].join(', ')||'—'}`;
+  if(sel.plan.size)msg+=`\n- Plan: ${[...sel.plan].join(', ')}`;
   if(free)msg+=`\n- Detalle del flujo: ${free}`;
   qbtn.href=`https://wa.me/584126446562?text=${encodeURIComponent(msg)}`;
 }
